@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app version="6.0"
+         xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+                             https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd">
+
+    <servlet>
+        <servlet-name>dispatcher</servlet-name>
+        <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+        <!-- Bắt buộc để StandardServletMultipartResolver hoạt động -->
+        <multipart-config>
+            <!-- Tối đa 10 MB mỗi file -->
+            <max-file-size>10485760</max-file-size>
+            <!-- Tối đa 20 MB toàn request -->
+            <max-request-size>20971520</max-request-size>
+            <!-- File nhỏ hơn 512 KB giữ trong memory, lớn hơn ghi ra disk -->
+            <file-size-threshold>524288</file-size-threshold>
+        </multipart-config>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>dispatcher</servlet-name>
+        <url-pattern>/</url-pattern>
+    </servlet-mapping>
+
+    <!-- ===== AdminAuthFilter: chặn JSP trực tiếp + bảo vệ /admin/* ===== -->
+    <filter>
+        <filter-name>AdminAuthFilter</filter-name>
+        <filter-class>Filter.AdminAuthFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>AdminAuthFilter</filter-name>
+        <url-pattern>*.jsp</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>AdminAuthFilter</filter-name>
+        <url-pattern>/admin/*</url-pattern>
+    </filter-mapping>
+
+    <!-- ===== Error pages ===== -->
+    <error-page><error-code>404</error-code><location>/error.jsp</location></error-page>
+    <error-page><error-code>403</error-code><location>/error.jsp</location></error-page>
+    <error-page><error-code>405</error-code><location>/error.jsp</location></error-page>
+    <error-page><error-code>500</error-code><location>/error.jsp</location></error-page>
+    <error-page><error-code>501</error-code><location>/error.jsp</location></error-page>
+    <error-page><exception-type>java.lang.Exception</exception-type><location>/error.jsp</location></error-page>
+
+</web-app>

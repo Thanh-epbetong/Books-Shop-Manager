@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:mvc="http://www.springframework.org/schema/mvc"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd
+           http://www.springframework.org/schema/mvc http://www.springframework.org/schema/mvc/spring-mvc.xsd">
+
+    <mvc:annotation-driven />
+
+    <!-- Cho phép Tomcat's DefaultServlet phục vụ file tĩnh (css, js, images) -->
+    <mvc:default-servlet-handler />
+
+    <!-- Mapping cụ thể cho thư mục css -->
+    <mvc:resources mapping="/css/**"     location="/css/" />
+    <!-- Ảnh bìa lưu ngoài WAR tại E:/uploads — tồn tại qua redeploy -->
+    <mvc:resources mapping="/uploads/**" location="file:///E:/uploads/" />
+
+    <context:component-scan base-package="Controller,Filter" />
+
+    <bean class="org.springframework.web.servlet.view.InternalResourceViewResolver">
+        <property name="prefix" value="/" />
+        <property name="suffix" value=".jsp" />
+    </bean>
+
+    <!--
+        StandardServletMultipartResolver: dùng Servlet 3.0 multipart API,
+        tương thích Jakarta EE 10, không cần commons-fileupload.
+        Giới hạn kích thước được cấu hình trong web.xml <multipart-config>.
+    -->
+    <bean id="multipartResolver"
+          class="org.springframework.web.multipart.support.StandardServletMultipartResolver" />
+
+</beans>

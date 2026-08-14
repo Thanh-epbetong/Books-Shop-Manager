@@ -1,0 +1,138 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f0f2f8;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 52px 44px;
+    max-width: 520px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, .1);
+    animation: up .35s ease;
+}
+
+@keyframes up {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.emoji {
+    font-size: 3.5rem;
+    line-height: 1;
+    margin-bottom: 18px;
+}
+
+.code {
+    font-size: 4.5rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 12px;
+    letter-spacing: -2px;
+}
+
+.title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1a2035;
+    margin-bottom: 10px;
+}
+
+.msg {
+    font-size: .9rem;
+    color: #6b7a99;
+    line-height: 1.6;
+    margin-bottom: 6px;
+}
+
+.uri {
+    font-size: .78rem;
+    color: #9ca3af;
+    font-family: monospace;
+    word-break: break-all;
+    background: #f8f9fb;
+    padding: 6px 12px;
+    border-radius: 6px;
+    margin-bottom: 28px;
+    display: inline-block;
+    max-width: 100%;
+}
+
+.btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 28px;
+    background: #7b1f35;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: .9rem;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s, transform .15s;
+}
+
+.btn-home:hover {
+    background: #641829;
+    transform: translateY(-1px);
+}
+
+.detail {
+    margin-top: 24px;
+    text-align: left;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    padding: 14px;
+    display: none;
+}
+
+.detail-toggle {
+    font-size: .78rem;
+    color: #9ca3af;
+    cursor: pointer;
+    margin-top: 20px;
+    display: inline-block;
+    text-decoration: underline;
+    user-select: none;
+}
+
+.detail pre {
+    font-size: .75rem;
+    color: #b91c1c;
+    white-space: pre-wrap;
+    word-break: break-all;
+    margin-top: 8px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.divider {
+    height: 1px;
+    background: #f0f2f8;
+    margin: 20px 0;
+}

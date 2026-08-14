@@ -1,0 +1,487 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f0f2f8;
+    min-height: 100vh;
+    display: flex;
+}
+
+.sidebar {
+    width: 200px;
+    min-width: 200px;
+    background-color: #1a2035;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+}
+
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 20px 18px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.sidebar-logo .logo-icon {
+    width: 36px;
+    height: 36px;
+    background-color: #7b1f35;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.sidebar-logo .logo-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.sidebar-logo span {
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+}
+
+.sidebar-nav {
+    flex: 1;
+    padding: 16px 0;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 18px;
+    color: #a0aec0;
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border-radius: 0;
+    transition: background 0.15s, color 0.15s;
+    cursor: pointer;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+}
+
+.nav-item svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.nav-item:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #e2e8f0;
+}
+
+.nav-item.active {
+    background-color: #7b1f35;
+    color: #ffffff;
+}
+
+.sidebar-footer {
+    padding: 16px 0 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.main-content {
+    margin-left: 200px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.topbar {
+    background: #ffffff;
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e8edf5;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.topbar-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1a2035;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.topbar-title .hamburger {
+    color: #6b7a99;
+    cursor: pointer;
+}
+
+.topbar-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151;
+}
+
+.user-avatar {
+    width: 34px;
+    height: 34px;
+    background-color: #7b1f35;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.page-body {
+    padding: 24px 28px;
+}
+
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    position: relative;
+}
+
+.stat-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.stat-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stat-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.icon-green {
+    background-color: #dcfce7;
+    color: #16a34a;
+}
+
+.icon-blue {
+    background-color: #dbeafe;
+    color: #2563eb;
+}
+
+.icon-orange {
+    background-color: #ffedd5;
+    color: #ea580c;
+}
+
+.icon-brown {
+    background-color: #f5e7e9;
+    color: #7b1f35;
+}
+
+.icon-purple {
+    background-color: #ede9fe;
+    color: #7c3aed;
+}
+
+.stat-badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 20px;
+}
+
+.badge-green {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.badge-blue {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.badge-orange {
+    background: #ffedd5;
+    color: #ea580c;
+}
+
+.stat-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #1a2035;
+    line-height: 1.2;
+    margin-bottom: 4px;
+}
+
+.stat-label {
+    font-size: 0.775rem;
+    color: #6b7a99;
+    font-weight: 400;
+}
+
+.charts-row {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.chart-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 22px 24px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.chart-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #7b1f35;
+    margin-bottom: 16px;
+}
+
+.donut-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.donut-canvas-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+.legend-list {
+    list-style: none;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 0;
+    font-size: 0.8rem;
+    color: #374151;
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+    flex-shrink: 0;
+}
+
+.legend-left {
+    display: flex;
+    align-items: center;
+}
+
+.legend-pct {
+    font-weight: 600;
+    color: #374151;
+}
+
+.pills-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.pill-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.pill-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.pill-shipping {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.pill-packing {
+    background: #ffedd5;
+    color: #ea580c;
+}
+
+.pill-confirmed {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+.pill-count {
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: #1a2035;
+}
+
+.pill-label {
+    font-size: 0.8rem;
+    color: #6b7a99;
+}
+
+.orders-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 22px 24px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.orders-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.orders-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #1a2035;
+}
+
+.orders-link {
+    font-size: 0.8rem;
+    color: #7b1f35;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.orders-link:hover {
+    text-decoration: underline;
+}
+
+.orders-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.orders-table thead tr th {
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #6b7a99;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #f0f2f8;
+}
+
+.orders-table tbody tr td {
+    padding: 13px 14px;
+    font-size: 0.85rem;
+    color: #374151;
+    border-bottom: 1px solid #f8f9fb;
+}
+
+.orders-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.orders-table tbody tr:hover td {
+    background: #fafbff;
+}
+
+.order-id {
+    font-weight: 600;
+    color: #1a2035;
+}
+
+.order-amount {
+    font-weight: 600;
+    color: #7b1f35;
+}
+
+.status-tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 5px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.s-pending {
+    background: #fff7ed;
+    color: #ea580c;
+}
+
+.s-confirmed {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+.s-packing {
+    background: #ffedd5;
+    color: #d97706;
+}
+
+.s-shipping {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.s-delivered {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.s-cancelled {
+    background: #fee2e2;
+    color: #dc2626;
+}

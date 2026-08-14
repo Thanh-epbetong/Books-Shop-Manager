@@ -1,0 +1,219 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #1a2035;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 40px 44px 36px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.brand-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.brand-icon {
+    width: 52px;
+    height: 52px;
+    background-color: #7b1f35;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 12px rgba(123, 31, 53, 0.35);
+}
+
+.brand-icon svg {
+    width: 28px;
+    height: 28px;
+}
+
+.brand-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #1a2035;
+    margin-bottom: 4px;
+    letter-spacing: -0.3px;
+}
+
+.brand-subtitle {
+    font-size: 0.82rem;
+    color: #6b7a99;
+    font-weight: 400;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 8px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 11px 14px;
+    /* padding bình thường */
+    border: 1.5px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-family: 'Inter', sans-serif;
+    color: #1a2035;
+    background: #fafafa;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    outline: none;
+}
+
+.form-input::placeholder {
+    color: #b0b8cc;
+    font-weight: 400;
+}
+
+.form-input:focus {
+    border-color: #7b1f35;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(123, 31, 53, 0.12);
+}
+
+.btn-login {
+    width: 100%;
+    padding: 13px;
+    background-color: #7b1f35;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    letter-spacing: 0.3px;
+}
+
+.btn-login:hover {
+    background-color: #641829;
+    box-shadow: 0 6px 20px rgba(123, 31, 53, 0.4);
+    transform: translateY(-1px);
+}
+
+.btn-login:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+.login-hint {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.78rem;
+    color: #6b7a99;
+}
+
+.alert-error {
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 18px;
+    font-size: 0.83rem;
+    color: #b91c1c;
+    text-align: center;
+    animation: shake 0.3s ease;
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-6px);
+    }
+
+    75% {
+        transform: translateX(6px);
+    }
+}
+
+/* ---- Password wrapper + eye toggle ---- */
+.password-wrapper {
+    position: relative;
+    margin: 0;
+    /* không thêm khoảng cách */
+    padding: 0;
+}
+
+.password-wrapper .form-input {
+    padding-right: 42px;
+    /* nhường chỗ cho nút mắt */
+}
+
+.btn-eye {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #9ca3af;
+    padding: 0;
+    z-index: 2;
+    /* hiện lên trên input */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.15s;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.btn-eye:hover {
+    color: #7b1f35;
+}
+
+.btn-eye svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+    pointer-events: none;
+}
